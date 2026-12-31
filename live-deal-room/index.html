@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="WORLDTRADE HUB Live Deal Room — bidding and negotiation prototype">
+<title>WORLDTRADE HUB | Live Deal Room</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark">W</span><span>WORLDTRADE <b>HUB</b><small>LIVE DEAL ROOM</small></span></a><span class="prototype-tag">INTERACTIVE PROTOTYPE</span></header>
+<main class="shell">
+<section class="intro"><div><p class="eyebrow">NEGOTIATION WORKSPACE</p><h1>Live Deal Room</h1><p class="sub">One place for meetings, live bids, counter-offers and a chronological written record.</p></div><div class="status"><i></i> Local demo mode</div></section>
+<section class="notice"><b>Prototype notice</b><span>This build runs in this browser only. It does not yet connect separate companies, a live video server or a shared database. Do not enter real confidential or commercial information.</span></section>
+<section class="setup panel">
+<div class="panel-heading"><div><p class="eyebrow">DEAL SETUP</p><h2>Meeting details</h2></div><span class="step">01 / SETUP</span></div>
+<div class="form-grid">
+<label>Deal / product name<input id="dealName" value="Premium Basmati Rice — Trial Shipment"></label>
+<label>Deal reference<input id="dealRef" value="WTH-DEMO-0001"></label>
+<label>Host company<input id="hostCompany" value="Global Supply Co."></label>
+<label>Currency<select id="currency"><option>USD</option><option>SAR</option><option>EUR</option><option>CAD</option><option>AED</option></select></label>
+<label>Meeting mode<select id="meetingMode"><option value="personal">Personal Meeting · 2 companies</option><option value="live">Live Meeting · multiple companies</option></select></label>
+<label>Bid visibility<select id="visibility"><option value="open">Open bids · everyone sees amounts</option><option value="sealed">Sealed bids · amounts hidden from others</option></select></label>
+</div>
+<div class="toolbar"><button class="btn secondary" id="saveSetup">Save deal details</button><span class="muted" id="saveStatus">Demo data stays in this browser.</span></div>
+</section>
+<section class="workspace">
+<div class="main-column">
+<section class="panel auction">
+<div class="panel-heading"><div><p class="eyebrow">LIVE AUCTION</p><h2>Place a bid</h2></div><span class="live-pill"><i></i> DEMO LIVE</span></div>
+<div class="current-bid"><div><span class="muted">Current leading bid</span><strong id="currentBid">—</strong><small id="leaderLabel">No bids yet</small></div><div class="bid-count"><strong id="bidCount">0</strong><span>recorded bids</span></div></div>
+<div class="form-grid bid-form">
+<label>Company name<input id="bidCompany" placeholder="Your company name"></label>
+<label>Bid amount<input id="bidAmount" type="number" min="0.01" step="0.01" placeholder="Enter amount"></label>
+<label class="wide">Bid note / terms<input id="bidNote" placeholder="e.g. FOB Jebel Ali · 1 × 40ft container"></label>
+</div>
+<div class="toolbar"><button class="btn primary" id="placeBid">＋ Place bid</button><button class="btn secondary" id="counterBid">↗ Counter-offer</button><button class="btn danger-outline" id="closeAuction">Close bidding</button></div>
+<p class="hint">Every action is appended to the local timeline. A real auction requires server-side validation, synchronized clocks and access control.</p>
+<div class="section-divider"></div>
+<div class="panel-heading compact"><div><p class="eyebrow">BID HISTORY</p><h3>Offers & counter-offers</h3></div><span class="muted" id="auctionState">Bidding open</span></div>
+<div class="table-wrap"><table><thead><tr><th>Time</th><th>Company</th><th>Type</th><th>Amount</th><th>Terms / note</th></tr></thead><tbody id="bidRows"><tr><td colspan="5" class="empty">No bids yet. Add a demo bid to begin.</td></tr></tbody></table></div>
+</section>
+<section class="panel meeting">
+<div class="panel-heading"><div><p class="eyebrow">MEETING ROOM</p><h2>Participants & decisions</h2></div><span class="step">02 / MEETING</span></div>
+<div class="form-grid">
+<label>Company joining<input id="participantCompany" placeholder="Company name"></label>
+<label>Role<select id="participantRole"><option>Buyer</option><option>Supplier</option><option>Observer</option><option>Host</option></select></label>
+</div>
+<div class="toolbar"><button class="btn secondary" id="addParticipant">＋ Add demo participant</button><span class="muted" id="participantCount">1 participant</span></div>
+<div id="participants" class="participants"></div>
+<div class="section-divider"></div>
+<label class="block-label">Negotiation note / decision<textarea id="meetingNote" rows="3" placeholder="Record a decision, condition, question or agreed term..."></textarea></label>
+<div class="toolbar"><button class="btn secondary" id="addNote">Add to written record</button></div>
+</section>
+</div>
+<aside class="side-column">
+<section class="panel record-panel"><div class="panel-heading"><div><p class="eyebrow">AUTOMATIC RECORD</p><h2>Deal timeline</h2></div><span class="record-count" id="recordCount">0</span></div>
+<p class="muted small">Chronological event log for bids, counter-offers, participant changes, notes and decisions.</p>
+<div id="timeline" class="timeline"><div class="empty-state">Your written deal record will appear here.</div></div>
+<div class="section-divider"></div>
+<div class="export-actions"><button class="btn primary full" id="exportJson">Download full record · JSON</button><button class="btn secondary full" id="exportCsv">Download bid history · CSV</button><button class="btn secondary full" id="printReport">Print / Save as PDF</button><button class="btn text-btn full" id="clearDemo">Reset demo data</button></div>
+<p class="footnote">Exports contain the records generated in this browser. They are not digitally signed, legally certified or tamper-proof.</p>
+</section>
+</aside>
+</section>
+<footer>WORLDTRADE HUB · LIVE DEAL ROOM · Prototype build · No live company connection</footer>
+</main>
+<script src="./app.js"></script>
+</body></html>
